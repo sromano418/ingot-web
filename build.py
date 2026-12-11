@@ -39,9 +39,8 @@ OG_PORTADA_ALTO = "627"
 # Enlaces que dependen de datos que aún no tenemos: se muestran solo si se llenan.
 VER_CASO_URL = ""     # p. ej. /blog/caso-servicios-financieros/
 AVISO_URL = ""        # p. ej. /aviso-de-privacidad/
-# Imagen del caso InHedge (16:10). Para publicarla, sustituye el archivo
-# assets/caso-inhedge/caso-placeholder.webp. Si cambia la ruta, actualiza este valor.
-CASO_IMAGEN = "/assets/caso-inhedge/caso-placeholder.webp"
+# Esquema del sitio del caso InHedge (16:10).
+CASO_IMAGEN = "/assets/caso-inhedge.webp"
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/company/ingotmarketing/",
@@ -562,7 +561,6 @@ def portada(t, pubs, particulas):
     bloque = (
         '<section class="blog reveal" id="blog">\n'
         '  <div class="g">\n'
-        '    <p class="hilo">Del blog</p>\n'
         '    <h2 class="disp">Lo último del blog.</h2>\n'
         '    <a class="lnk" href="/blog/">Ver todos los artículos</a>\n'
         '  </div>\n'
@@ -586,7 +584,6 @@ def portada_en(particulas):
     bloque = (
         '<section class="blog reveal" id="blog">\n'
         '  <div class="g">\n'
-        '    <p class="hilo">From the blog</p>\n'
         '    <h2 class="disp">The blog, in Spanish.</h2>\n'
         '    <p class="blog-nota">Articles on presence, visibility, and markets for companies in the industrial sector. They stay in Spanish.</p>\n'
         '    <a class="lnk" href="/blog/">Read the blog</a>\n'
@@ -778,6 +775,8 @@ def main():
         assert not sobrantes, (nombre, sobrantes)
     assert 'lang="es-MX"' in html_portada and 'hreflang="en"' in html_portada
     assert 'lang="en"' in html_en and 'hreflang="x-default"' in html_en
+    for nombre, html_pag in (("es", html_portada), ("en", html_en)):
+        assert "—" not in html_pag and "&mdash;" not in html_pag and "&#8212;" not in html_pag, nombre
     assert "InGot Marketing" in html_en and "industrial companies" not in html_en.lower()
     assert "facebook.com" not in html_en.lower() and "instagram.com" not in html_en.lower()
     assert "Look right" in html_en and "Be found" in html_en and "Be trusted" in html_en and "Be chosen" in html_en
