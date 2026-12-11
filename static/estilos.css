@@ -87,13 +87,10 @@ body:has(.hero) .hero{padding-top:88px}
 .hero-pie .acc .lnk:hover{background:none;text-decoration:none}
 .hero .ref{right:var(--inset);top:104px}
 
-/* ============ MARQUESINA ============ */
-.marq{background:var(--cobre);color:#fff;overflow:hidden;white-space:nowrap}
-.marq-in{display:inline-flex;animation:mq 40s linear infinite;padding:9px 0}
-.marq:hover .marq-in{animation-play-state:paused}
-.marq span{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.08em;line-height:1;padding-right:28px;display:inline-flex;align-items:center;gap:12px}
-.marq span i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.08em;color:#fff}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ============ FRANJA DE SECTORES ============ */
+.franja{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--cobre);color:#fff;list-style:none}
+.franja li{display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 16px;text-align:center;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;line-height:1.25;border-right:1px solid rgba(255,255,255,.25);text-wrap:balance}
+.franja li:last-child{border-right:0}
 
 /* ============ BRECHA ============ */
 .brecha{background:var(--acero);color:var(--negro);padding:var(--sec) 0 0;position:relative;overflow:hidden}
@@ -480,6 +477,10 @@ footer{background:var(--negro);padding:64px 0 0}
 }
 @media (max-width:1100px){
   :root{--pad:32px}
+  .franja{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .franja li{border-bottom:1px solid rgba(255,255,255,.25)}
+  .franja li:nth-child(3n){border-right:0}
+  .franja li:nth-last-child(-n+3){border-bottom:0}
   .nav ul{display:none}
   .nav .logo{grid-column:1/6}.nav .navcta{grid-column:6/13}
   .hero-pie .sub{grid-column:1/13}.hero-pie .acc{grid-column:1/13;margin-top:28px;align-self:start}
@@ -629,8 +630,6 @@ footer{background:var(--negro);padding:64px 0 0}
 .js .reveal.is-in .sec-der li:nth-child(7){animation-delay:.4s}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .marq-in{animation:none}
-  .marq:hover .marq-in{animation-play-state:running}
   .pil,.blog-lista a,.sec-der li,.cta,.cta .flecha,.js .reveal,.lang a,.lang a::after,.nav,.post-card{transition:none}
   .js .reveal{opacity:1;transform:none}
   .js .hero-img img,.js .hero h1,.js .hero-pie .sub,.js .hero-pie .acc,
@@ -733,6 +732,13 @@ footer{background:var(--negro);padding:64px 0 0}
   }
   html{overflow-x:clip}
   body{overflow-x:clip}
+  .franja{grid-template-columns:1fr 1fr}
+  .franja li{border-right:0;border-bottom:1px solid rgba(255,255,255,.25);font-size:12px;letter-spacing:.04em;padding:12px 10px}
+  .franja li:nth-child(odd){border-right:1px solid rgba(255,255,255,.25)}
+  .franja li:nth-child(3n){border-right:1px solid rgba(255,255,255,.25)}
+  .franja li:nth-child(even){border-right:0}
+  .franja li:nth-last-child(-n+3){border-bottom:1px solid rgba(255,255,255,.25)}
+  .franja li:nth-last-child(-n+2){border-bottom:0}
 
   /* Hero: un botón principal a todo el ancho y el enlace secundario centrado. */
   .hero-pie .sub{font-size:16px;line-height:1.55}
