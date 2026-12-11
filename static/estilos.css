@@ -376,9 +376,73 @@ html[lang="en"] .piso::after{content:"Preview → Audit → Transformation → P
 .caso .links .lnk{color:var(--cobre)}
 .caso .cta.blanco{background:var(--cobre);color:#fff}
 .caso .cta.blanco .flecha{background:rgba(255,255,255,.2);color:#fff}
-.caso .der{grid-column:7/13}
-.caso-figura{margin:0;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:#2E2D2B;border:1px solid var(--acero2);box-shadow:0 18px 40px rgba(34,34,34,.08)}
-.caso-figura img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.caso .der{grid-column:6/13}
+.caso-escena{
+  position:relative;
+  padding:28px 22px 32px;
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(201,154,62,.28), transparent 52%),
+    linear-gradient(165deg, #2c2b29 0%, #1a1918 58%, #22211f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.caso-escena::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse at 85% 0%, #000 0%, transparent 72%);
+  pointer-events:none;
+}
+.caso-figura{
+  position:relative;
+  z-index:1;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  aspect-ratio:16/10;
+  border-radius:8px;
+  overflow:hidden;
+  background:#141413;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 16px 36px rgba(0,0,0,.34),
+    0 36px 70px rgba(0,0,0,.26);
+  transition:translate .28s var(--ease), box-shadow .28s var(--ease);
+}
+.caso-chrome{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:34px;
+  padding:0 12px;
+  background:#121211;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  flex:none;
+}
+.caso-dots{display:flex;gap:5px;flex:none}
+.caso-dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.caso-url{
+  margin-inline:auto;
+  max-width:70%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;
+  padding:3px 12px;
+}
+.caso-figura img{flex:1;width:100%;min-height:0;object-fit:cover;object-position:center top;display:block}
 
 /* ============ BLOG ============ */
 .blog{background:#fff;color:var(--negro);padding:var(--sec) 0;border-top:1px solid var(--acero2)}
@@ -888,6 +952,9 @@ footer{background:var(--negro);padding:32px 0 0}
   .fc4 br{display:none}
   .fc4 .mono{flex:0 0 100%;width:100%;max-width:none;text-align:center}
   .fbar{margin-top:4px;padding:8px 20px 10px;align-items:center;text-align:center;gap:2px}
+  .caso-escena{padding:14px 10px 16px}
+  .caso-chrome{height:28px;padding:0 8px}
+  .caso-url{font-size:10px;padding:2px 8px}
 
   /* Barra inferior: aparece al pasar el hero y se esconde en el pie, sin cortar el texto. */
   body:has(.sticky){padding-bottom:0}
@@ -942,12 +1009,19 @@ footer{background:var(--negro);padding:32px 0 0}
     border-color:var(--cobre);
     box-shadow:0 16px 32px rgba(34,34,34,.1);
   }
+  .caso-figura:hover{
+    translate:0 -3px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.1),
+      0 22px 44px rgba(0,0,0,.42),
+      0 46px 84px rgba(0,0,0,.32);
+  }
 }
 @media (prefers-reduced-motion:reduce){
   .audit .dims > li,.audit .n,.audit .n .lab,.pil,.esc,.esc .num,.franja li,.blog-lista a,.post-card,.cta,.cta .flecha{
     transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
   }
-  .audit .dims > li:hover,.pil:hover,.pil.on:hover,.esc:hover,.blog-lista a:hover,.post-card:hover,.cta:hover .flecha,.form .cta:hover .flecha{
+  .audit .dims > li:hover,.pil:hover,.pil.on:hover,.esc:hover,.blog-lista a:hover,.post-card:hover,.caso-figura:hover,.cta:hover .flecha,.form .cta:hover .flecha{
     translate:none;
     transform:none;
   }
