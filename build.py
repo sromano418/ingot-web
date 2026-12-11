@@ -1,6 +1,7 @@
 """Genera el sitio de InGot (ingot.mx) en _site/.
 
-- Portada: plantilla/inicio.html (+ efecto de partículas + últimas publicaciones).
+- Portada en español: plantilla/inicio.html (+ efecto de partículas + últimas publicaciones).
+- Portada en inglés: plantilla/inicio-en.html, publicada en /en/. El blog sigue en español.
 - Contenido: una página con todas las publicaciones y una página por publicación,
   a partir de los archivos Markdown de contenido/ (los escribe el panel /admin).
 - sitemap.xml, robots.txt y llms.txt.
@@ -26,18 +27,20 @@ RAIZ = Path(__file__).resolve().parent
 SALIDA = RAIZ / "_site"
 DOMINIO = "https://ingot.mx"
 DESCRIPCION = "Hacemos visible el valor de tu empresa. Ayudamos a empresas del sector industrial a construir presencia, visibilidad y contenido de su mercado."
+DESC_EN = "We make your company's value visible. We help companies in the industrial sector build presence, visibility, and content about their market."
+TITULO_EN = "InGot Marketing · Marketing for companies in the industrial sector"
 # JPG de la foto de portada, 1200×627, sin transparencia. Solo Open Graph de inicio y /blog/.
 OG_PORTADA = "/assets/colada-og.jpg"
 OG_PORTADA_ALT = "Colada de metal fundido en una planta"
+OG_PORTADA_ALT_EN = "Molten metal pour in a plant"
 OG_PORTADA_ANCHO = "1200"
 OG_PORTADA_ALTO = "627"
 
 # Enlaces que dependen de datos que aún no tenemos: se muestran solo si se llenan.
 VER_CASO_URL = ""     # p. ej. /blog/caso-servicios-financieros/
 AVISO_URL = ""        # p. ej. /aviso-de-privacidad/
-# Imagen del caso InHedge (16:10). Para publicarla, sustituye el archivo
-# assets/caso-inhedge/caso-placeholder.webp. Si cambia la ruta, actualiza este valor.
-CASO_IMAGEN = "/assets/caso-inhedge/caso-placeholder.webp"
+# Captura de InHedge Intelligence, sin el saludo personal.
+CASO_IMAGEN = "/assets/caso-inhedge.webp"
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/company/ingotmarketing/",
@@ -45,10 +48,13 @@ SOCIAL = [
      '<circle cx="8" cy="8" r="1.3" fill="currentColor"/>'
      '<path d="M8 11v6M12 17v-6M12 13.6c0-1.6 1.1-2.6 2.5-2.6s2.5 1 2.5 2.6V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'),
 ]
-SOCIAL_HTML = '<div class="social">' + "".join(
-    f'<a href="{url}" target="_blank" rel="noopener" aria-label="InGot en {name}" title="{name}">'
-    f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></a>'
-    for name, url, icon in SOCIAL) + "</div>"
+def social_html(lang="es"):
+    """LinkedIn es la única red. La etiqueta cambia con el idioma de la página."""
+    etiqueta = "InGot en {name}" if lang == "es" else "InGot on {name}"
+    return '<div class="social">' + "".join(
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="{etiqueta.format(name=name)}" title="{name}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></a>'
+        for name, url, icon in SOCIAL) + "</div>"
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 PLAY = '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#EEEAE2"/></svg></span>'
@@ -181,16 +187,30 @@ def tarjeta(p):
 
 # ── páginas ───────────────────────────────────────────────────────────────────
 
+def aplicar_marca(t, lang="es"):
+    """Logo, caso, LinkedIn y aviso. El aviso solo aparece si AVISO_URL tiene valor."""
+    if lang == "en":
+        ver_caso_txt, aviso_txt = "See the case", "Privacy notice"
+    else:
+        ver_caso_txt, aviso_txt = "Ver el caso", "Aviso de privacidad"
+    ver_caso = (f'<a class="cta blanco" href="{VER_CASO_URL}">{ver_caso_txt} <span class="flecha" aria-hidden="true">→</span></a>'
+                if VER_CASO_URL else "")
+    aviso = f'<a href="{AVISO_URL}">{aviso_txt}</a>' if AVISO_URL else ""
+    return (t.replace("__LOGO__", "/assets/marca/ingot-02.svg")
+             .replace("__VER_CASO__", ver_caso)
+             .replace("__CASO_IMG__", CASO_IMAGEN)
+             .replace("__LINKEDIN__", social_html(lang))
+             .replace("__AVISO__", aviso))
+
+
 def plantilla():
     t = (RAIZ / "plantilla" / "inicio.html").read_text(encoding="utf-8")
-    ver_caso = (f'<a class="cta blanco" href="{VER_CASO_URL}">Ver el caso <span class="flecha" aria-hidden="true">→</span></a>'
-                if VER_CASO_URL else "")
-    t = (t.replace("__LOGO__", "/assets/marca/ingot-02.svg")
-          .replace("__VER_CASO__", ver_caso)
-          .replace("__CASO_IMG__", CASO_IMAGEN)
-          .replace("__LINKEDIN__", SOCIAL_HTML)
-          .replace("__AVISO__", f'<a href="{AVISO_URL}">Aviso de privacidad</a>' if AVISO_URL else ""))
-    return t
+    return aplicar_marca(t, "es")
+
+
+def plantilla_en():
+    t = (RAIZ / "plantilla" / "inicio-en.html").read_text(encoding="utf-8")
+    return aplicar_marca(t, "en")
 
 
 DESC_BLOG = (
@@ -300,6 +320,21 @@ def texto_llms(pubs):
         "El proceso empieza con un preview de la presencia actual. Si hay una oportunidad clara, "
         "sigue una auditoría y después la construcción del sitio, la marca y el contenido, con acompañamiento mensual.",
         "",
+        "## English",
+        "",
+        f"- [Homepage]({DOMINIO}/en/): We make your company's value visible.",
+        "",
+        "InGot helps companies in the industrial sector build a professional presence, "
+        "increase their visibility, and communicate clearly what makes them valuable. "
+        "The work covers Mexico, the United States, and Latin America. The four pillars, in order:",
+        "",
+        "- **Look right.** Identity, website, LinkedIn, and presentations that match the plant.",
+        "- **Be found.** SEO, content, and product pages so a buyer can find you on Google or in AI assistants.",
+        "- **Be trusted.** Technical articles, reports, and studies that show knowledge of the market.",
+        "- **Be chosen.** Data sheets and sales materials so the team can close.",
+        "",
+        "The preview comes first, at no cost. Articles on this site stay in Spanish.",
+        "",
         "## Contacto",
         "",
         f"- [Contacto]({DOMINIO}/#contacto)",
@@ -385,7 +420,7 @@ def ld_sitio():
             {
                 "@type": "Organization",
                 "@id": org,
-                "name": "InGot Marketing",
+                "name": "InGot",
                 "url": DOMINIO + "/",
                 "logo": DOMINIO + "/assets/logo-oscuro.png",
                 "email": "info@ingot.mx",
@@ -400,23 +435,84 @@ def ld_sitio():
             {
                 "@type": "WebSite",
                 "@id": DOMINIO + "/#website",
-                "name": "InGot Marketing",
+                "name": "InGot",
                 "url": DOMINIO + "/",
                 "publisher": {"@id": org},
-                "inLanguage": "es-MX",
+                "inLanguage": ["es-MX", "en"],
             },
         ],
     }
 
 
-def meta(titulo, descripcion, ruta, imagen="", tipo="website", extra="", social=False):
+def ld_sitio_en():
+    """Misma organización que la portada en español, con la página /en/ en inglés."""
+    linkedin = next(url for nombre, url, _icono in SOCIAL if nombre == "LinkedIn")
+    org = DOMINIO + "/#organization"
+    web = DOMINIO + "/#website"
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": org,
+                "name": "InGot",
+                "url": DOMINIO + "/",
+                "logo": DOMINIO + "/assets/logo-oscuro.png",
+                "email": "info@ingot.mx",
+                "telephone": "+528127186576",
+                "areaServed": [
+                    {"@type": "Country", "name": "Mexico"},
+                    {"@type": "Country", "name": "United States"},
+                    {"@type": "Place", "name": "Latin America"},
+                ],
+                "sameAs": [linkedin],
+            },
+            {
+                "@type": "WebSite",
+                "@id": web,
+                "name": "InGot",
+                "url": DOMINIO + "/",
+                "publisher": {"@id": org},
+                "inLanguage": ["es-MX", "en"],
+            },
+            {
+                "@type": "WebPage",
+                "@id": DOMINIO + "/en/#webpage",
+                "url": DOMINIO + "/en/",
+                "name": "Marketing for companies in the industrial sector",
+                "description": DESC_EN,
+                "inLanguage": "en",
+                "isPartOf": {"@id": web},
+                "about": {"@id": org},
+                "publisher": {"@id": org},
+            },
+        ],
+    }
+
+
+def hreflang_inicio():
+    """Par de portadas. x-default es el español, la versión original del sitio."""
+    return "\n".join([
+        f'<link rel="alternate" hreflang="es" href="{DOMINIO}/">',
+        f'<link rel="alternate" hreflang="en" href="{DOMINIO}/en/">',
+        f'<link rel="alternate" hreflang="x-default" href="{DOMINIO}/">',
+    ])
+
+
+def meta(titulo, descripcion, ruta, imagen="", tipo="website", extra="", social=False, locale="es_MX", alternates=False, imagen_alt=""):
     if social:
         img = DOMINIO + OG_PORTADA
+        alt = imagen_alt or OG_PORTADA_ALT
     else:
         img = imagen if imagen.startswith("http") else DOMINIO + (imagen or "/assets/colada.webp")
-    lineas = [
-        f'<link rel="canonical" href="{DOMINIO}{ruta}">',
-        '<meta property="og:locale" content="es_MX">',
+        alt = imagen_alt
+    lineas = [f'<link rel="canonical" href="{DOMINIO}{ruta}">']
+    if alternates:
+        lineas.append(hreflang_inicio())
+    lineas.append(f'<meta property="og:locale" content="{locale}">')
+    if alternates:
+        lineas.append(f'<meta property="og:locale:alternate" content="{"en_US" if locale.startswith("es") else "es_MX"}">')
+    lineas += [
         '<meta property="og:site_name" content="InGot">',
         f'<meta property="og:type" content="{tipo}">',
         f'<meta property="og:title" content="{esc(titulo)}">',
@@ -428,16 +524,18 @@ def meta(titulo, descripcion, ruta, imagen="", tipo="website", extra="", social=
         lineas += [
             f'<meta property="og:image:width" content="{OG_PORTADA_ANCHO}">',
             f'<meta property="og:image:height" content="{OG_PORTADA_ALTO}">',
-            f'<meta property="og:image:alt" content="{esc(OG_PORTADA_ALT)}">',
+            f'<meta property="og:image:alt" content="{esc(alt)}">',
             f'<meta name="twitter:image" content="{esc(img)}">',
         ]
+    lineas.append(f'<meta name="twitter:title" content="{esc(titulo)}">')
+    lineas.append(f'<meta name="twitter:description" content="{esc(descripcion)}">')
     lineas.append('<meta name="twitter:card" content="summary_large_image">')
     return "\n".join(lineas) + extra
 
 
-def cabeza(t, titulo, descripcion, ruta, imagen="", tipo="website", extra="", social=False):
+def cabeza(t, titulo, descripcion, ruta, imagen="", tipo="website", extra="", social=False, locale="es_MX", alternates=False, imagen_alt=""):
     return (t.replace("__TITULO__", esc(titulo)).replace("__DESCRIPCION__", esc(descripcion))
-             .replace("__META_EXTRA__", meta(titulo, descripcion, ruta, imagen, tipo, extra, social)))
+             .replace("__META_EXTRA__", meta(titulo, descripcion, ruta, imagen, tipo, extra, social, locale, alternates, imagen_alt)))
 
 
 def subpagina(t, titulo, descripcion, ruta, cuerpo, imagen="", tipo="website", extra="", social=False):
@@ -463,16 +561,46 @@ def portada(t, pubs, particulas):
     bloque = (
         '<section class="blog reveal" id="blog">\n'
         '  <div class="g">\n'
-        '    <p class="hilo">Del blog</p>\n'
         '    <h2 class="disp">Lo último del blog.</h2>\n'
         '    <a class="lnk" href="/blog/">Ver todos los artículos</a>\n'
         '  </div>\n'
         f'  <div class="blog-lista">\n{filas}\n  </div>\n'
         '</section>\n'
     )
-    t = cabeza(t, "InGot Marketing · Marketing para empresas del sector industrial", DESCRIPCION, "/", social=True).replace("__CONTENIDO_INICIO__", bloque)
+    t = cabeza(t, "InGot Marketing · Marketing para empresas del sector industrial", DESCRIPCION, "/", social=True, alternates=True).replace("__CONTENIDO_INICIO__", bloque)
     t = t.replace("</head>", script_ld(ld_sitio()) + "\n</head>", 1)
     # El campo de partículas solo se inyecta si la plantilla lo pide. La portada v5 usa fotografía.
+    if particulas and "__CAMPO__" in t:
+        js = (RAIZ / "plantilla" / "particulas.js").read_text(encoding="utf-8")
+        t = t.replace("__CAMPO__", '<canvas id="campo" aria-hidden="true"></canvas>')
+        t = t.replace("</body>", f"<script>\n{js}</script>\n</body>", 1)
+    else:
+        t = t.replace("__CAMPO__", "")
+    return t
+
+
+def portada_en(particulas):
+    """Portada en inglés. El blog no se traduce: se enlaza, sin tarjetas en español."""
+    bloque = (
+        '<section class="blog reveal" id="blog">\n'
+        '  <div class="g">\n'
+        '    <h2 class="disp">The blog, in Spanish.</h2>\n'
+        '    <p class="blog-nota">Articles on presence, visibility, and markets for companies in the industrial sector. They stay in Spanish.</p>\n'
+        '    <a class="lnk" href="/blog/">Read the blog</a>\n'
+        '  </div>\n'
+        '</section>\n'
+    )
+    t = cabeza(
+        plantilla_en(),
+        TITULO_EN,
+        DESC_EN,
+        "/en/",
+        social=True,
+        locale="en_US",
+        alternates=True,
+        imagen_alt=OG_PORTADA_ALT_EN,
+    ).replace("__CONTENIDO_INICIO__", bloque)
+    t = t.replace("</head>", script_ld(ld_sitio_en()) + "\n</head>", 1)
     if particulas and "__CAMPO__" in t:
         js = (RAIZ / "plantilla" / "particulas.js").read_text(encoding="utf-8")
         t = t.replace("__CAMPO__", '<canvas id="campo" aria-hidden="true"></canvas>')
@@ -605,6 +733,7 @@ def main():
         destino.write_text(texto, encoding="utf-8")
 
     escribir("index.html", portada(t, pubs, particulas))
+    escribir("en/index.html", portada_en(particulas))
     escribir("blog/index.html", pagina_lista(t, pubs))
     escribir("404.html", pagina_404(t))
     for p in pubs:
@@ -613,10 +742,26 @@ def main():
     hoy = dt.date.today().isoformat()
     # Solo páginas públicas. 404.html lleva noindex y no entra aquí. Los borradores
     # tampoco: leer_publicaciones ya los dejó fuera, y llms.txt usa la misma lista.
-    urls = [("/", hoy), ("/blog/", hoy)] + [(f"/blog/{p['slug']}/", p["fecha"].date().isoformat()) for p in pubs]
-    mapa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
+    # hreflang en el sitemap solo para el par de portadas. El blog no tiene versión en inglés.
+    def entrada(u, d, alterna=False):
+        alt = ""
+        if alterna:
+            alt = (
+                f'    <xhtml:link rel="alternate" hreflang="es" href="{DOMINIO}/"/>\n'
+                f'    <xhtml:link rel="alternate" hreflang="en" href="{DOMINIO}/en/"/>\n'
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{DOMINIO}/"/>\n'
+            )
+        return f"  <url>\n    <loc>{DOMINIO}{u}</loc>\n    <lastmod>{d}</lastmod>\n{alt}  </url>\n"
+
+    urls = [( "/", hoy, True), ("/en/", hoy, True), ("/blog/", hoy, False)]
+    urls += [(f"/blog/{p['slug']}/", p["fecha"].date().isoformat(), False) for p in pubs]
+    mapa = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(entrada(u, d, a) for u, d, a in urls) + "</urlset>\n"
+    )
     assert f"{DOMINIO}/404" not in mapa
+    assert f"{DOMINIO}/en/" in mapa
     escribir("sitemap.xml", mapa)
     # /llms.txt se puede rastrear: no está bajo /admin/.
     robots = f"User-agent: *\nDisallow: /admin/\nSitemap: {DOMINIO}/sitemap.xml\n"
@@ -624,10 +769,20 @@ def main():
     escribir("robots.txt", robots)
     escribir("llms.txt", texto_llms(pubs))
     html_portada = (SALIDA / "index.html").read_text(encoding="utf-8")
-    sobrantes = re.findall(r"__[A-Z_]+__", html_portada)
-    assert not sobrantes, sobrantes
+    html_en = (SALIDA / "en" / "index.html").read_text(encoding="utf-8")
+    for nombre, html_pag in (("es", html_portada), ("en", html_en)):
+        sobrantes = re.findall(r"__[A-Z_]+__", html_pag)
+        assert not sobrantes, (nombre, sobrantes)
+    assert 'lang="es-MX"' in html_portada and 'hreflang="en"' in html_portada
+    assert 'lang="en"' in html_en and 'hreflang="x-default"' in html_en
+    for nombre, html_pag in (("es", html_portada), ("en", html_en)):
+        assert "—" not in html_pag and "&mdash;" not in html_pag and "&#8212;" not in html_pag, nombre
+    assert "InGot Marketing" in html_en and "industrial companies" not in html_en.lower()
+    assert "facebook.com" not in html_en.lower() and "instagram.com" not in html_en.lower()
+    assert "Look right" in html_en and "Be found" in html_en and "Be trusted" in html_en and "Be chosen" in html_en
+    assert 'name="preview"' in html_en and 'name="nombre"' in html_en
     campo = 'id="campo"' in html_portada
-    print(f"ok: {len(pubs)} publicaciones, partículas={'sí' if campo else 'no'}")
+    print(f"ok: {len(pubs)} publicaciones, partículas={'sí' if campo else 'no'}, inglés=/en/")
 
 
 if __name__ == "__main__":

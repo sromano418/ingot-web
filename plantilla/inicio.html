@@ -34,7 +34,14 @@ __META_EXTRA__
     <li><a href="/#que-hacemos"><span>03</span>Qué hacemos</a></li>
     <li><a href="/#caso"><span>04</span>Caso</a></li>
   </ul>
-  <div class="navcta"><a class="cta" href="/#contacto">Pide tu preview <span class="flecha" aria-hidden="true">→</span></a></div>
+  <div class="navcta">
+    <nav class="lang" aria-label="Idioma">
+      <a href="/" hreflang="es" lang="es" aria-current="true" aria-label="Español">ES</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a>
+    </nav>
+    <a class="cta" href="/#contacto">Pide tu preview <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
 </nav>
 
 <div class="hero-campo">
@@ -42,8 +49,6 @@ __META_EXTRA__
   <div class="hero-img"><img src="/assets/colada.webp" alt="Alto horno en Monterrey" width="1800" height="1800" fetchpriority="high"></div>
   <div class="hero-body">
     <div class="g">
-      <div class="coord mono"><span>Marketing para empresas del sector industrial</span></div>
-      <p class="hilo">Tu empresa</p>
       <h1>Hacemos <em>visible</em><br> el valor de<br> tu empresa.</h1>
     </div>
   </div>
@@ -59,14 +64,17 @@ __META_EXTRA__
 </section>
 </div>
 
-<div class="marq" aria-hidden="true"><div class="marq-in">
-  <span>Acero y metales <i>Laminado · Perfiles</i></span><span>Plásticos <i>Moldeo · Extrusión</i></span><span>Química <i>Resinas · Recubrimientos</i></span><span>Maquinaria <i>Equipo · Refacciones</i></span><span>Autopartes</span><span>Empaque</span><span>Energía y agro</span>
-  <span>Acero y metales <i>Laminado · Perfiles</i></span><span>Plásticos <i>Moldeo · Extrusión</i></span><span>Química <i>Resinas · Recubrimientos</i></span><span>Maquinaria <i>Equipo · Refacciones</i></span><span>Autopartes</span><span>Empaque</span><span>Energía y agro</span>
-</div></div>
+<ul class="franja" aria-label="Sectores">
+  <li>Acero y metales</li>
+  <li>Plásticos</li>
+  <li>Química</li>
+  <li>Maquinaria</li>
+  <li>Autopartes</li>
+  <li>Empaque</li>
+</ul>
 
 <section class="brecha reveal" id="brecha">
   <div class="g">
-    <p class="hilo">El problema</p>
     <h2 class="t1 disp">Tu empresa creció.<span class="l2">Tu presencia no.</span></h2>
     <p class="txt">Tienes plantas, certificaciones, clientes de años y capacidad que tu competencia no tiene. <b>Pero cuando un comprador te busca, encuentra un sitio de hace diez años, un LinkedIn sin publicaciones y ninguna ficha técnica.</b></p>
     <div class="comp">
@@ -98,7 +106,6 @@ __META_EXTRA__
 
 <section class="preview reveal" id="preview">
   <div class="g">
-    <p class="hilo">Primera mirada</p>
     <div class="izq">
       <h2 class="disp">Primero te mostramos<br> <span class="cu">qué vemos.</span></h2>
       <p class="intro">Antes de hablar de un proyecto, revisamos cómo te ve hoy un comprador. Si vemos una oportunidad clara de mejora, te preparamos sin costo un documento corto con lo que encontramos. Es la primera mirada; el diagnóstico de 21 puntos viene después.</p>
@@ -112,38 +119,34 @@ __META_EXTRA__
       <a class="cta" href="/#contacto">Quiero mi preview sin costo <span class="flecha" aria-hidden="true">→</span></a>
     </div>
     <div class="dash">
-      <div class="dash-h"><span><small class="mono">Preview · empresa ejemplo</small>Moldeo de plásticos, Bajío</span><span class="pill cu">Ejemplo ficticio</span></div>
-      <div class="dash-top">
-        <div class="gauge"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="none" stroke="#E9E5DD" stroke-width="14"/><circle cx="80" cy="80" r="70" fill="none" stroke="#A4471F" stroke-width="14" stroke-linecap="round" stroke-dasharray="180.3 439.8"/></svg><div class="v"><b>41</b><span>de 100</span></div></div>
-        <div class="pbars">
-          <div class="mono pbt">Por pilar</div>
-          <div class="pb"><b>Presencia</b><div class="t"><i style="width:52%"></i><u style="left:70%"></u></div><span>52</span></div>
-          <div class="pb"><b>Visibilidad</b><div class="t"><i style="width:27%"></i><u style="left:58%"></u></div><span>27</span></div>
-          <div class="pb"><b>Confianza</b><div class="t"><i style="width:34%"></i><u style="left:61%"></u></div><span>34</span></div>
-          <div class="pb"><b>Preferencia</b><div class="t"><i style="width:51%"></i><u style="left:63%"></u></div><span>51</span></div>
-          <div class="pleg"><span><i></i>Tu empresa</span><span><u></u>Promedio de 2 competidores (63)</span></div>
+      <div class="dash-h"><span><small class="mono">21 puntos, contra 2 competidores</small>Moldeo de plásticos, Bajío</span></div>
+      <div class="bench">
+        <p>Así se lee la auditoría. El promedio de los cuatro pilares, multiplicado por diez, deja a esta empresa en 41. Dos competidores de su categoría promedian 63.</p>
+        <div class="bench-tot">
+          <p><b>41</b><span>Esta empresa</span></p>
+          <p><b>63</b><span>Dos competidores</span></p>
         </div>
+        <div class="bench-rows">
+          <div class="br"><span>Te ves profesional</span><b>52</b><span class="track" aria-hidden="true"><i style="width:52%"></i><u style="left:70%"></u></span></div>
+          <div class="br"><span>Te encuentran</span><b>27</b><span class="track" aria-hidden="true"><i style="width:27%"></i><u style="left:58%"></u></span></div>
+          <div class="br"><span>Confían en ti</span><b>34</b><span class="track" aria-hidden="true"><i style="width:34%"></i><u style="left:61%"></u></span></div>
+          <div class="br"><span>Te eligen</span><b>51</b><span class="track" aria-hidden="true"><i style="width:51%"></i><u style="left:63%"></u></span></div>
+        </div>
+        <p class="pleg"><span><i></i>Esta empresa</span><span><u></u>Dos competidores</span></p>
+        <ul class="bench-hall">
+          <li>La capacidad instalada no aparece en el sitio.</li>
+          <li>No hay fichas técnicas para descargar.</li>
+          <li>LinkedIn no publica desde hace seis meses.</li>
+        </ul>
+        <p class="bench-next">El trabajo empieza por el sitio, sigue con las fichas técnicas y luego con LinkedIn.</p>
       </div>
-      <div class="canales">
-        <div class="can"><svg viewBox="0 0 120 66" aria-hidden="true"><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#E9E5DD" stroke-width="11" stroke-linecap="round"/><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#A4471F" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="38 100"/></svg><b>38</b><span>Sitio web</span></div>
-        <div class="can"><svg viewBox="0 0 120 66" aria-hidden="true"><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#E9E5DD" stroke-width="11" stroke-linecap="round"/><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#A4471F" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="22 100"/></svg><b>22</b><span>LinkedIn</span></div>
-        <div class="can"><svg viewBox="0 0 120 66" aria-hidden="true"><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#E9E5DD" stroke-width="11" stroke-linecap="round"/><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#A4471F" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="10 100"/></svg><b>10</b><span>Fichas técnicas</span></div>
-        <div class="can"><svg viewBox="0 0 120 66" aria-hidden="true"><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#E9E5DD" stroke-width="11" stroke-linecap="round"/><path d="M12 60 A48 48 0 0 1 108 60" fill="none" stroke="#A4471F" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="15 100"/></svg><b>15</b><span>Asistentes de IA</span></div>
-      </div>
-      <div class="hall">
-        <div><em>1</em><span>Tu capacidad instalada no aparece en el sitio.</span></div>
-        <div><em>2</em><span>Sin fichas técnicas descargables.</span></div>
-        <div><em>3</em><span>LinkedIn sin publicaciones en seis meses.</span></div>
-      </div>
-      <div class="dash-f"><span class="mono">Empieza por</span><span class="pill cu">Sitio</span><span class="ar">→</span><span class="pill ln">Fichas técnicas</span><span class="ar">→</span><span class="pill ln">LinkedIn</span></div>
     </div>
-    <span class="dash-nota mono">Ejemplo ficticio · empresa, puntajes y hallazgos inventados</span>
+    <span class="dash-nota">Ejemplo del método. No es un cliente.</span>
   </div>
 </section>
 
 <section class="audit reveal" id="auditoria">
   <div class="g">
-    <p class="hilo">El diagnóstico</p>
     <p class="eye">Industrial Authority Audit</p>
     <h2 class="disp">Antes de proponerte algo, medimos.</h2>
     <p class="lead">El preview es la primera mirada. Aquí el diagnóstico es completo: 21 puntos en 6 dimensiones, comparados con 2 de tus competidores. En 10 días recibes un score de 0 a 100 y una lista clara de qué corregir primero.</p>
@@ -221,7 +224,7 @@ __META_EXTRA__
         <h3><span class="paso-num" aria-hidden="true">03</span> Qué recibes</h3>
         <div class="muestra">
           <div class="muestra-h">
-            <span class="pill cu">Ejemplo ilustrativo</span>
+            <span class="pill cu">Así llega el comparativo</span>
             <p class="score"><span class="k">Score</span><b>52<span class="de">/100</span></b></p>
           </div>
           <div class="muestra-cuerpo">
@@ -263,33 +266,32 @@ __META_EXTRA__
 
 <section class="pilares reveal" id="que-hacemos">
   <div class="g pil-top">
-    <p class="hilo">Qué hacemos</p>
     <h2 class="disp">Cuatro pilares,<br> una secuencia.</h2>
-    <div class="seq"><span class="seq-en">Look&nbsp;right · Be&nbsp;found · Be&nbsp;trusted · Be&nbsp;chosen</span><span>Con el diagnóstico claro, cada pilar se apoya en el anterior.</span></div>
+    <div class="seq"><span class="seq-en">Te ves profesional · Te encuentran · Confían en ti · Te eligen</span><span>Con el diagnóstico claro, cada pilar se apoya en el anterior.</span></div>
   </div>
   <div class="pil-list">
     <div class="pil">
       <div class="pn">01</div>
-      <div class="pname"><b>Presencia</b><span>Look right</span></div>
-      <div class="pdesc"><strong>Te ves profesional.</strong>Que tu sitio, tu logo y tu LinkedIn estén a la altura de tu planta.</div>
+      <div class="pname"><b>Te ves profesional</b></div>
+      <div class="pdesc">Que tu sitio, tu logo y tu LinkedIn estén a la altura de tu planta.</div>
       <ul class="pinc"><li>Identidad<span>01.1</span></li><li>Sitio web<span>01.2</span></li><li>LinkedIn<span>01.3</span></li><li>Presentaciones<span>01.4</span></li></ul>
     </div>
     <div class="pil">
       <div class="pn">02</div>
-      <div class="pname"><b>Visibilidad</b><span>Be found</span></div>
-      <div class="pdesc"><strong>Te encuentran.</strong>Que un comprador te encuentre cuando busca proveedores en Google o en asistentes de IA. No prometemos posiciones: medimos el avance.</div>
+      <div class="pname"><b>Te encuentran</b></div>
+      <div class="pdesc">Que un comprador te encuentre cuando busca proveedores en Google o en asistentes de IA. No prometemos posiciones: medimos el avance.</div>
       <ul class="pinc"><li>SEO<span>02.1</span></li><li>GEO/AEO<span>02.2</span></li><li>Contenido bilingüe<span>02.3</span></li><li>Páginas por producto<span>02.4</span></li></ul>
     </div>
     <div class="pil on">
       <div class="pn">03</div>
-      <div class="pname"><b>Confianza</b><span>Be trusted</span></div>
-      <div class="pdesc"><strong>Confían en ti.</strong>Que tu contenido demuestre que conoces tu mercado: precios, normas, materiales y tendencias.</div>
+      <div class="pname"><b>Confían en ti</b></div>
+      <div class="pdesc">Que tu contenido demuestre que conoces tu mercado: precios, normas, materiales y tendencias.</div>
       <ul class="pinc"><li>Market cards<span>03.1</span></li><li>Reportes<span>03.2</span></li><li>Artículos técnicos<span>03.3</span></li><li>Estudios<span>03.4</span></li></ul>
     </div>
     <div class="pil">
       <div class="pn">04</div>
-      <div class="pname"><b>Preferencia</b><span>Be chosen</span></div>
-      <div class="pdesc"><strong>Te eligen.</strong>Que tu equipo comercial tenga con qué cerrar.</div>
+      <div class="pname"><b>Te eligen</b></div>
+      <div class="pdesc">Que tu equipo comercial tenga con qué cerrar.</div>
       <ul class="pinc"><li>Sales decks<span>04.1</span></li><li>Fichas técnicas<span>04.2</span></li><li>ABM<span>04.3</span></li><li>CRM<span>04.4</span></li></ul>
     </div>
   </div>
@@ -298,7 +300,6 @@ __META_EXTRA__
 
 <section class="proceso reveal" id="como-trabajamos">
   <div class="g">
-    <p class="hilo">Cómo trabajamos</p>
     <h2 class="disp">Un proceso que empieza por<br> <span class="cu">entender tu empresa.</span></h2>
     <div class="escalera">
       <div class="esc"><div class="num">01</div><h3>Preview</h3><span class="mono">Conocernos</span><p>La primera mirada: te mostramos qué vemos, sin costo.</p><div class="barra" aria-hidden="true"></div></div>
@@ -313,7 +314,7 @@ __META_EXTRA__
 
 <section class="merc-foto reveal" id="mercado">
   <img src="/assets/bobinas.webp" alt="Corte de lámina de acero en planta" width="1920" height="1080" loading="lazy" decoding="async">
-  <div class="g"><p class="hilo">Tu mercado</p><h2 class="disp">Conocemos tu mercado. <span class="acc">Se nota en lo que publicas.</span></h2></div>
+  <div class="g"><h2 class="disp">Conocemos tu mercado. <span class="acc">Se nota en lo que publicas.</span></h2></div>
 </section>
 <section class="mercado reveal">
   <div class="g">
@@ -368,7 +369,6 @@ __META_EXTRA__
 <section class="industria reveal" id="nosotros">
   <div class="ind-foto"><img src="/assets/foto-reunion.webp" alt="Cabezal de corte láser sobre lámina" width="1536" height="1152" loading="lazy" decoding="async"></div>
   <div class="g">
-    <p class="hilo">De la industria</p>
     <h2 class="ind-titulo disp"><span>Venimos</span><span class="l2">de la industria.</span></h2>
     <div class="ind-panel">
       <p class="lead">Publicar el dato no alcanza. Vimos que no había agencias de marketing que entendieran cómo funcionan los mercados de commodities, y decidimos ofrecer ese trabajo a empresas del sector industrial.</p>
@@ -385,7 +385,6 @@ __META_EXTRA__
 <section class="sectores reveal" id="sectores">
   <div class="g">
     <div class="sec-izq">
-      <p class="hilo">Sectores</p>
       <h2 class="disp">Marketing para empresas del sector industrial.</h2>
       <p>Trabajamos con empresas en distintas etapas de crecimiento, desde negocios familiares que están profesionalizando su presencia hasta compañías establecidas que buscan mejorar cómo se presentan, comunican y llegan a sus clientes.</p>
     </div>
@@ -404,7 +403,6 @@ __META_EXTRA__
 <section class="caso reveal" id="caso">
   <div class="g">
     <div class="izq">
-      <p class="hilo">El caso</p>
       <h2 class="disp">Así se ve cuando lo aplicamos.</h2>
       <div class="nombre">InHedge<small>Coberturas e inteligencia de mercados de commodities</small></div>
       <dl>
@@ -414,9 +412,15 @@ __META_EXTRA__
       <div class="links">__VER_CASO__<a class="lnk" href="https://inhedge.mx" target="_blank" rel="noopener">Visitar inhedge.mx</a></div>
     </div>
     <div class="der">
-      <figure class="caso-figura">
-        <img src="__CASO_IMG__" alt="Caso InHedge" width="1600" height="1000" loading="lazy" decoding="async">
-      </figure>
+      <div class="caso-escena">
+        <figure class="caso-figura">
+          <div class="caso-chrome" aria-hidden="true">
+            <span class="caso-dots"><i></i><i></i><i></i></span>
+            <span class="caso-url">intelligence.inhedge.mx</span>
+          </div>
+          <img src="__CASO_IMG__" alt="Plataforma InHedge Intelligence, con lecturas de gas, metales y mercados" width="2148" height="1438" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -425,7 +429,6 @@ __CONTENIDO_INICIO__
 
 <section class="contacto reveal" id="contacto">
   <div class="g">
-    <p class="hilo">Empieza</p>
     <h2 class="disp">¿Tu presencia refleja <em>el valor</em> de tu empresa?</h2>
     <div class="con-izq">
       <p>Empieza por el preview. Compártenos tu empresa y tu sitio; si vemos una oportunidad clara, te lo preparamos sin costo.</p>
@@ -456,7 +459,7 @@ __CONTENIDO_INICIO__
   <div class="g fcols">
     <div class="fc1"><a href="/"><img src="__LOGO__" alt="InGot"></a><div>Marketing para empresas del sector industrial.</div>__LINKEDIN__</div>
     <div class="fc2"><span class="mono">Sitio</span><a href="/#preview">Preview</a><a href="/#auditoria">Auditoría</a><a href="/#que-hacemos">Qué hacemos</a><a href="/#como-trabajamos">Cómo trabajamos</a><a href="/#caso">Caso</a><a href="/blog/">Blog</a></div>
-    <div class="fc3"><span class="mono">Pilares</span>01 Presencia · Look right<br>02 Visibilidad · Be found<br>03 Confianza · Be trusted<br>04 Preferencia · Be chosen</div>
+    <div class="fc3"><span class="mono">Pilares</span>01 Te ves profesional<br>02 Te encuentran<br>03 Confían en ti<br>04 Te eligen</div>
     <div class="fc4"><span class="mono">Contacto</span><a href="mailto:info@ingot.mx">info@ingot.mx</a><br><a href="tel:+528127186576">81 2718 6576</a><br>México · USA · LATAM<br><a class="pide" href="/#contacto">Pide tu preview →</a></div>
   </div>
   <div class="fbar mono"><span>© 2026 InGot<span class="sep-aviso">__AVISO__</span></span><span>Monterrey, N.L.</span></div>
@@ -465,6 +468,12 @@ __CONTENIDO_INICIO__
 <div class="sticky"><span>Preview sin costo<br>de tu presencia</span><a href="#contacto">Pídelo →</a></div>
 <script>
 (function () {
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 12); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+  }
   var bar = document.querySelector('.sticky');
   var hero = document.querySelector('.hero');
   var foot = document.querySelector('footer');
@@ -530,7 +539,7 @@ document.getElementById('lead').addEventListener('submit', function (e) {
       line.style.strokeDasharray = String(len);
       line.style.strokeDashoffset = String(len);
       line.getBoundingClientRect();
-      line.style.transition = 'stroke-dashoffset .6s ease';
+      line.style.transition = 'stroke-dashoffset .9s cubic-bezier(0.22, 1, 0.36, 1)';
       line.style.strokeDashoffset = '0';
       co.unobserve(chart);
     });
