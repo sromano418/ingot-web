@@ -39,7 +39,7 @@ OG_PORTADA_ALTO = "627"
 # Enlaces que dependen de datos que aún no tenemos: se muestran solo si se llenan.
 VER_CASO_URL = ""     # p. ej. /blog/caso-servicios-financieros/
 AVISO_URL = ""        # p. ej. /aviso-de-privacidad/
-# Esquema del sitio del caso InHedge (16:10).
+# Captura de InHedge Intelligence, sin el saludo personal.
 CASO_IMAGEN = "/assets/caso-inhedge.webp"
 
 SOCIAL = [

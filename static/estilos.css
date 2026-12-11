@@ -87,7 +87,7 @@ body:has(.hero) .hero{padding-top:88px}
 
 /* ============ FRANJA DE SECTORES ============ */
 .franja{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--cobre);color:#fff;list-style:none}
-.franja li{display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 16px;text-align:center;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;line-height:1.25;border-right:1px solid rgba(255,255,255,.25);text-wrap:balance;transition:background-color .28s var(--ease),color .28s var(--ease)}
+.franja li{display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 16px;text-align:center;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;line-height:1.25;border-right:1px solid rgba(255,255,255,.25);text-wrap:balance;cursor:default}
 .franja li:last-child{border-right:0}
 
 /* ============ BRECHA ============ */
@@ -378,7 +378,7 @@ html[lang="en"] .piso::after{content:"Preview → Audit → Transformation → P
 .caso .cta.blanco .flecha{background:rgba(255,255,255,.2);color:#fff}
 .caso .der{grid-column:7/13}
 .caso-figura{margin:0;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:#2E2D2B;border:1px solid var(--acero2);box-shadow:0 18px 40px rgba(34,34,34,.08)}
-.caso-figura img{width:100%;height:100%;object-fit:cover;display:block}
+.caso-figura img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 
 /* ============ BLOG ============ */
 .blog{background:#fff;color:var(--negro);padding:var(--sec) 0;border-top:1px solid var(--acero2)}
@@ -426,21 +426,21 @@ html[lang="en"] .piso::after{content:"Preview → Audit → Transformation → P
 .form .legal a{color:var(--cobre);text-decoration:underline}
 
 /* ============ FOOTER ============ */
-footer{background:var(--negro);padding:64px 0 0}
-.fcols > div{font-size:15px;color:#CFC9BE;line-height:1.9}
-.fcols .mono{color:var(--accent-2);display:block;width:fit-content;margin-bottom:10px;padding-bottom:7px;font-size:11px;background:linear-gradient(var(--accent-2),var(--accent-2)) 0 100%/28px 1px no-repeat}
-.fc1{grid-column:1/4}.fc1 img{height:46px;width:auto}
+footer{background:var(--negro);padding:32px 0 0}
+.fcols > div{font-size:15px;color:#CFC9BE;line-height:1.45}
+.fcols .mono{color:var(--accent-2);display:block;width:fit-content;margin-bottom:6px;padding-bottom:4px;font-size:11px;background:linear-gradient(var(--accent-2),var(--accent-2)) 0 100%/28px 1px no-repeat}
+.fc1{grid-column:1/4}.fc1 img{height:36px;width:auto}
 .fc2{grid-column:5/7}.fc3{grid-column:7/10}.fc4{grid-column:10/13}
-.fc1 div{margin-top:14px;max-width:280px}
-.social{display:flex;justify-content:flex-start;margin-top:18px}
-.social a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1.5px solid rgba(226,222,214,.5);border-radius:999px;color:var(--on-dark)}
+.fc1 div{margin-top:8px;max-width:280px}
+.social{display:flex;justify-content:flex-start;margin-top:10px}
+.social a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid rgba(226,222,214,.5);border-radius:999px;color:var(--on-dark)}
 .social a:hover{color:#fff;border-color:#fff}
 .social svg{width:18px;height:18px;display:block}
 .fc2 a{display:block}
 .fc4 a{color:inherit;font-weight:700}
 .fc4 a.pide{color:var(--cobre2)}
 .fcols a:hover{color:#fff}
-.fbar{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding:20px var(--inset);border-top:1px solid var(--humo);color:var(--acero2);font-size:11px}
+.fbar{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding:12px var(--inset);border-top:1px solid var(--humo);color:var(--acero2);font-size:11px}
 .fbar a{color:#fff}
 .sep-aviso:empty{display:none}
 .sep-aviso:not(:empty)::before{content:" · "}
@@ -863,10 +863,10 @@ footer{background:var(--negro);padding:64px 0 0}
   }
 
   /* Pie corto: logo, menú en dos columnas y contacto. Pilares solo en escritorio. */
-  footer{padding:20px 0 0}
+  footer{padding:16px 0 0}
   .fcols{justify-items:center;text-align:center}
   .fcols > div{line-height:1.35;font-size:14px}
-  .fc1,.fc2,.fc4{margin-bottom:10px}
+  .fc1,.fc2,.fc4{margin-bottom:6px}
   .fc1 img{height:32px;margin-inline:auto}
   .fc1 div{margin-top:6px;max-width:240px;margin-inline:auto}
   .social{justify-content:center;margin-top:8px}
@@ -887,7 +887,7 @@ footer{background:var(--negro);padding:64px 0 0}
   }
   .fc4 br{display:none}
   .fc4 .mono{flex:0 0 100%;width:100%;max-width:none;text-align:center}
-  .fbar{margin-top:6px;padding:10px 20px 12px;align-items:center;text-align:center;gap:2px}
+  .fbar{margin-top:4px;padding:8px 20px 10px;align-items:center;text-align:center;gap:2px}
 
   /* Barra inferior: aparece al pasar el hero y se esconde en el pie, sin cortar el texto. */
   body:has(.sticky){padding-bottom:0}
@@ -932,7 +932,6 @@ footer{background:var(--negro);padding:64px 0 0}
   .pil:hover .pinc li span,.pil.on:hover .pinc li span{color:#E2DED6}
   .esc:hover{translate:0 -3px;background:rgba(255,255,255,.1)}
   .esc:hover .num{background:var(--cobre);color:#fff}
-  .franja li:hover{background:#8C3B19;color:#fff}
   .blog-lista a:hover{background:#222;color:#fff;box-shadow:inset 4px 0 0 var(--cobre)}
   .blog-lista a:hover .cat,.blog-lista a:hover .marca-nuevo{color:var(--cobre2)}
   .blog-lista a:hover .fecha,.blog-lista a:hover .bd{color:#E2DED6}
